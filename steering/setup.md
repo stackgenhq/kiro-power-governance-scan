@@ -15,7 +15,7 @@ For Helm chart scans, also check for `helm` on `PATH`. If it’s missing, offer 
 
 ## Sign in to StackGen
 
-Check the CLI session with `stackgen whoami`. If sign-in is needed, use the server URL already configured in the CLI or ask the user for it. Login fails when no server URL is available, so always pass `--url` explicitly:
+Check the CLI session with `stackgen whoami`. If sign-in is needed, get the server URL in this order: the selected scan's `base-api` in the target repository's `.stackgen/governance-policy-scan.yaml`, then the server URL already configured in the CLI, then ask the user. Login fails when no server URL is available, so always pass `--url` explicitly:
 
 ```sh
 stackgen login --url "https://<your-stackgen-host>"
