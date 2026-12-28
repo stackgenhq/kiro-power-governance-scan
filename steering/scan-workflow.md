@@ -2,9 +2,9 @@
 
 ## Choose what to scan
 
-Run a scan only when the user asks for one. Read `.stackgen/governance-policy-scan.yaml` at the target repository root. Run the entries the user selects by ID, or all supported entries if they don’t select any. Use each entry’s repository-relative `path` and `workspace-id` automatically. Explain invalid configuration and report unsupported scan types as skipped. Use `tf` for Terraform and `k8s` for Helm charts or Kubernetes manifests.
+Run a scan only when the user asks for one. Read `.stackgen/governance-policy-scan.yaml` at the target repository root. Run the entries the user selects by ID, or all supported entries if they don’t select any. Use each entry’s repository-relative `path`, `base-api`, and `workspace-id` automatically. When sign-in is needed, use that entry's `base-api` for the login step in the [setup guide](setup.md). Explain invalid configuration and report unsupported scan types as skipped. Use `tf` for Terraform and `k8s` for Helm charts or Kubernetes manifests.
 
-If the file is absent, ask what to scan and which directory to use unless the user already specified both. If a selected scan has no configured `workspace-id`, ask for it unless the user already supplied it. Do not fall back to the CLI’s default workspace.
+If the file is absent, ask what to scan, which directory to use, which workspace to use, and which StackGen URL to use for sign-in, unless the user already specified them. If a selected scan has no configured `workspace-id`, ask for it unless the user already supplied it. Do not fall back to the CLI’s default workspace.
 
 ## Run the scanner
 
